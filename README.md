@@ -16,6 +16,15 @@ An interactive fractal renderer built with **MiniLibX**. It draws the **Mandelbr
 - Argument validation with usage messages
 - Clean window close and memory cleanup
 
+## How it works
+
+Each pixel is mapped to a point of the complex plane. The program iterates `z = z² + c` up to a maximum number of iterations:
+
+- **Mandelbrot:** `z` starts at 0 and `c` is the pixel.
+- **Julia:** `z` is the pixel and `c` is the constant from the command line.
+
+If `|z|` stays under 2 the point is in the set; otherwise its color depends on how fast it escaped. Zooming rescales the plane around the mouse and redraws.
+
 ## Build & run
 
 ```bash
